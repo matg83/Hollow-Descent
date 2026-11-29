@@ -1,6 +1,7 @@
 # Hollow Descent
 Un jeu de puzzle et d'exploration de donjon qui se joue entièrement dans le terminal.
 Explorez les salles une à une, trouvez des clés, ouvrez les portes fermées et descendez d'étage en étage pour faire le meilleur score.
+Le README a été fait avec Claude HAHAHAHHAHAHAH
 
 ## Prérequis
 - **Windows** (le jeu utilise le module `msvcrt` pour lire les touches)
