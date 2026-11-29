@@ -1,0 +1,44 @@
+{
+    "mathys": {
+        "name": "mathys",
+        "health": 5,
+        "score": 335,
+        "current_floor": 2,
+        "is_alive": true,
+        "moves": 0,
+        "room_pos": [
+            0,
+            0
+        ],
+        "x": 0,
+        "y": 0
+    },
+    "Jean": {
+        "name": "Jean",
+        "health": 5,
+        "score": 358,
+        "current_floor": 2,
+        "is_alive": true,
+        "moves": 44,
+        "room_pos": [
+            3,
+            0
+        ],
+        "x": 0,
+        "y": -2
+    },
+    "ahah": {
+        "name": "ahah",
+        "health": 0,
+        "score": 118,
+        "current_floor": 1,
+        "is_alive": false,
+        "moves": 29,
+        "room_pos": [
+            -3,
+            0
+        ],
+        "x": -2,
+        "y": -2
+    }
+}
