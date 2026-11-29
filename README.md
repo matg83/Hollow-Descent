@@ -3,6 +3,8 @@ Un jeu de puzzle et d'exploration de donjon qui se joue entièrement dans le ter
 Explorez les salles une à une, trouvez des clés, ouvrez les portes fermées et descendez d'étage en étage pour faire le meilleur score.
 Le README a été fait avec Claude HAHAHAHHAHAHAH
 
+Ceci est un projet que je compte continuer par la suite, voici donc la V0 qui constitue l'idée du jeu en lui-même, qui, bien sur, ne sera en rien semblable à ce que vous allez jouez dans cette version.
+
 ## Prérequis
 - **Windows** (le jeu utilise le module `msvcrt` pour lire les touches)
 - **Python 3.10 ou plus récent**
@@ -74,8 +76,5 @@ Les salles jamais vues restent cachées.
 
 ## Sauvegardes
 Le jeu sauvegarde automatiquement après chaque déplacement. Choisissez **Continuer** pour reprendre exactement là où vous vous étiez arrêté.
-
-## Crédits
-Projet de Luc Marcet et Matg83
 
 Bon jeu !
