@@ -1,6 +1,7 @@
 import os
 from getpass import getpass
-from msvcrt import getwch
+from pynput import keyboard
+from queue import Queue
 from src.profiles import create_profile, check_login, get_name, set_name, change_password, delete_profile
 from src.player import Player
 from src.dungeon import Floor
@@ -29,17 +30,27 @@ title=r"""   o         o                 o    o
              / \  __/>      / \  _\o__/_  <\__ __/>        <\__ __/>   / \  _\o__/_  / \        < \        / \       
     """
 
+key_queue=Queue()
+
+def on_press(key):
+    try:
+        key_queue.put(key.char.lower())
+    except AttributeError:
+        pass
+
+create_files()
+
 moves = {"z": (0, -1),
          "s": (0, 1),
          "q": (-1, 0),
          "d": (1, 0)
          }
 
-create_files()
-
 profile=None
+listener=keyboard.Listener(on_press=on_press)
+listener.start()
 while profile is None:
-    os.system("cls")
+    os.system("cls" if os.name == "nt" else "clear")
     print(title)
     print(" "*50+"1. Se connecter")
     print(" "*50+"2. Créer un profil")
@@ -68,7 +79,7 @@ name=get_name(profile)
 medals=['\033[33m','\033[37m','\033[38;5;130m']
 
 while True:
-    os.system("cls")
+    os.system("cls" if os.name == "nt" else "clear")
     print(title)
     print(" "*50+"Joueur : "+name)
     print()
@@ -92,7 +103,7 @@ while True:
             player.load()
         player.save()
         while player.is_alive:
-            os.system("cls")
+            os.system("cls" if os.name == "nt" else "clear")
             print(" "*40+f"Étage {player.current_floor} | Score {player.score} | PV {player.health}")
             print(" "*40+f"Clés : \033[33m{player.inventory.count('key')}\033[0m | Pas : {player.moves}")
             print()
@@ -103,7 +114,7 @@ while True:
             print(" "*45+player.message)
             player.message=""
             print(" "*45+"ZQSD pour bouger, X pour le menu")
-            key=getwch().lower()
+            key=key_queue.get()
             if key=="x":
                 break
             if key in moves:
@@ -115,7 +126,7 @@ while True:
             add_score(player)
             input(" "*45+f"GAME OVER | Score {player.score}")
     elif choice=="3":
-        os.system("cls")
+        os.system("cls" if os.name == "nt" else "clear")
         print(" "*50+"MEILLEURS SCORES")
         print()
         scores=load_scores()
@@ -154,3 +165,4 @@ while True:
                 input(" "*50+"Mot de passe incorrect")
     elif choice=="7":
         break
+listener.stop()
